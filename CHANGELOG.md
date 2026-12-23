@@ -14,6 +14,12 @@ Here we write upgrading notes for brands. It's a team effort to make them as str
 
 ### Fixed
 
+## [1.5.0] - 2026-12-23
+
+### Changed
+
+- Updated supported TDLib version to `1.8.72` (commit `efc8bd090f5e26358dab9019714202c79ce5723e`), including Rich Messages support.
+
 ## [1.4.0] - 2026-04-12
 
 ### Added

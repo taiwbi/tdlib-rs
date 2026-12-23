@@ -5,8 +5,8 @@ on:
     workflow_call:
 
 env:
-    TDLIB_VERSION: "1.8.61"
-    TDLIB_COMMIT: 6d509061574d684117f74133056aa43df89022fc
+    TDLIB_VERSION: "1.8.72"
+    TDLIB_COMMIT: efc8bd090f5e26358dab9019714202c79ce5723e
     OPENSSL_VERSION: "3.6.1"
 
 jobs:

@@ -6,9 +6,9 @@
 
 #[allow(dead_code)]
 #[cfg(not(any(feature = "docs", feature = "pkg-config")))]
-const TDLIB_VERSION: &str = "1.8.61";
+const TDLIB_VERSION: &str = "1.8.72";
 #[cfg(feature = "download-tdlib")]
-const TDLIB_CARGO_PKG_VERSION: &str = "1.4.0";
+const TDLIB_CARGO_PKG_VERSION: &str = "1.5.0";
 
 #[cfg(feature = "download-tdlib")]
 /// Copy all files from a directory to another.

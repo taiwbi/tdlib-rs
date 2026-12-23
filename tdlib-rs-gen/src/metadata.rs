@@ -46,7 +46,13 @@ impl<'a> Metadata<'a> {
         });
 
         type_definitions.iter().for_each(|d| {
-            if def_self_references(d, d, &metadata.defs_with_type, &mut HashSet::new()) {
+            if def_self_references(
+                d,
+                d,
+                &metadata.defs_with_type,
+                &type_definition_map,
+                &mut HashSet::new(),
+            ) {
                 metadata.recursing_defs.insert(&d.name);
             }
         });
@@ -80,6 +86,7 @@ fn def_self_references<'a>(
     root: &Definition,
     check: &'a Definition,
     defs_with_type: &'a HashMap<&String, Vec<&Definition>>,
+    definition_map: &'a HashMap<&String, &&Definition>,
     visited: &mut HashSet<&'a String>,
 ) -> bool {
     visited.insert(&check.name);
@@ -88,12 +95,19 @@ fn def_self_references<'a>(
             return true;
         }
 
-        if let Some(defs) = defs_with_type.get(&param.ty.name) {
+        if param.ty.bare {
+            if let Some(def) = definition_map.get(&param.ty.name)
+                && !visited.contains(&def.name)
+                && def_self_references(root, def, defs_with_type, definition_map, visited)
+            {
+                return true;
+            }
+        } else if let Some(defs) = defs_with_type.get(&param.ty.name) {
             for def in defs {
                 if visited.contains(&def.name) {
                     continue;
                 }
-                if def_self_references(root, def, defs_with_type, visited) {
+                if def_self_references(root, def, defs_with_type, definition_map, visited) {
                     return true;
                 }
             }
@@ -120,4 +134,24 @@ fn def_contains_only_bare_types<'a>(
     }
 
     true
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn detects_recursion_through_bare_type() {
+        let definitions = vec![
+            "inlineButton text:RichText = InlineButton".parse().unwrap(),
+            "richTextPlain text:string = RichText".parse().unwrap(),
+            "richTextButton button:inlineButton = RichText"
+                .parse()
+                .unwrap(),
+        ];
+
+        let metadata = Metadata::new(&definitions);
+        assert!(metadata.is_recursive_def(&definitions[2]));
+        assert!(!metadata.is_recursive_def(&definitions[1]));
+    }
 }
