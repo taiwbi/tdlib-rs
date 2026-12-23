@@ -171,7 +171,9 @@ fn generic_build() {
     #[cfg(feature = "static")]
     {
         // Link C++ standard library for static tdlib
-        if target_os == "linux" || target_os == "macos" {
+        if target_os == "linux" {
+            println!("cargo:rustc-link-lib=stdc++");
+        } else if target_os == "macos" {
             println!("cargo:rustc-link-lib=c++");
             println!("cargo:rustc-link-lib=c++abi");
         } else if target_os == "android" {
@@ -195,7 +197,7 @@ fn generic_build() {
 
 #[cfg(feature = "download-tdlib")]
 fn download_tdlib() {
-    let base_url = "https://github.com/FedericoBruzzone/tdlib-rs/releases/download";
+    let base_url = "https://github.com/taiwbi/tdlib-rs/releases/download";
     let url = format!(
         "{}/v{}/tdlib-{}-{}-{}.zip",
         base_url,

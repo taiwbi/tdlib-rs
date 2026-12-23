@@ -48,7 +48,7 @@ fn copy_dir_all(
 ///
 /// If the OS or architecture is not supported, the function will panic.
 fn download_tdlib() {
-    let base_url = "https://github.com/FedericoBruzzone/tdlib-rs/releases/download";
+    let base_url = "https://github.com/taiwbi/tdlib-rs/releases/download";
     let url = format!(
         "{}/v{}/tdlib-{}-{}-{}.zip",
         base_url,
@@ -266,7 +266,9 @@ fn generic_build(lib_path: Option<String>) {
     #[cfg(feature = "static")]
     {
         // Link C++ standard library for static tdlib
-        if target_os == "linux" || target_os == "macos" {
+        if target_os == "linux" {
+            println!("cargo:rustc-link-lib=stdc++");
+        } else if target_os == "macos" {
             println!("cargo:rustc-link-lib=c++");
             println!("cargo:rustc-link-lib=c++abi");
         } else if target_os == "android" {
@@ -456,7 +458,7 @@ pub fn build_download_tdlib(dest_path: Option<String>) {
 /// Using the `local-tdlib` feature, the function will copy the tdlib library from the
 /// `LOCAL_TDLIB_PATH` environment variable.
 /// The tdlib folder must contain the `lib` and `include` folders.
-/// You can directly download the tdlib library from the [TDLib Release GitHub page](https://github.com/FedericoBruzzone/tdlib-rs/releases).
+/// You can directly download the tdlib library from the [TDLib Release GitHub page](https://github.com/taiwbi/tdlib-rs/releases).
 ///
 /// The `LOCAL_TDLIB_PATH` environment variable must be set to the path of the tdlib folder.
 ///
